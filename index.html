@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1a1d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Сяо • Ваншу">
+  <meta name="description" content="Атмосферный виртуальный компаньон про Сяо в эстетике ночного Ли Юэ.">
+  <title>Сяо • Постоялый двор «Ваншу»</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" id="apple-touch-icon" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Компактная сцена сверху -->
+    <section class="scene-stage" aria-label="Сцена с Сяо">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Верхний HUD поверх сцены -->
+      <header class="scene-hud">
+        <div class="hud-left">
+          <div class="pill pill-mora" title="Мора">
+            <span class="mora-coin" aria-hidden="true">✦</span>
+            <span id="hud-mora">0</span>
+          </div>
+          <div class="pill pill-bond" id="hud-bond-pill" title="Уровень привязанности">
+            <span class="bond-dot"></span>
+            <span id="hud-bond-label">Настороженность</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button type="button" class="icon-btn hidden" id="btn-daily" title="Ежедневный подарок" aria-label="Ежедневный подарок">
+            <span class="pulse-dot"></span>
+            <span>🎁</span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-sound-quick" title="Звук" aria-label="Переключить звук">
+            🔊
+          </button>
+          <button type="button" class="icon-btn icon-btn-menu" id="btn-menu" title="Меню и настройки" aria-label="Открыть меню">
+            ☰
+          </button>
+        </div>
+      </header>
+
+      <!-- Подпись локации и погоды -->
+      <div class="scene-meta">
+        <span id="hud-location">Комната в «Ваншу»</span>
+        <span class="meta-sep">•</span>
+        <span id="hud-env">Ночь, ясно</span>
+      </div>
+
+      <!-- Диалоговое облачко Сяо -->
+      <div class="speech-bubble hidden" id="speech-bubble" role="status" aria-live="polite">
+        <p id="speech-text"></p>
+      </div>
+
+      <!-- Слой всплывающих наград и реакций -->
+      <div class="float-layer" id="float-layer" aria-hidden="true"></div>
+    </section>
+
+    <!-- Полоски показателей -->
+    <section class="stats-panel" aria-label="Состояние Сяо">
+      <div class="stat-item" data-stat="affection">
+        <div class="stat-head">
+          <span class="stat-name">Привязанность</span>
+          <span class="stat-val" id="val-affection">0%</span>
+        </div>
+        <div class="stat-track"><div class="stat-fill fill-affection" id="bar-affection"></div></div>
+      </div>
+
+      <div class="stat-item" data-stat="calm">
+        <div class="stat-head">
+          <span class="stat-name">Спокойствие</span>
+          <span class="stat-val" id="val-calm">0%</span>
+        </div>
+        <div class="stat-track"><div class="stat-fill fill-calm" id="bar-calm"></div></div>
+      </div>
+
+      <div class="stat-item" data-stat="karma">
+        <div class="stat-head">
+          <span class="stat-name">Карма</span>
+          <span class="stat-val" id="val-karma">0%</span>
+        </div>
+        <div class="stat-track"><div class="stat-fill fill-karma" id="bar-karma"></div></div>
+      </div>
+
+      <div class="stat-item" data-stat="fullness">
+        <div class="stat-head">
+          <span class="stat-name">Сытость</span>
+          <span class="stat-val" id="val-fullness">0%</span>
+        </div>
+        <div class="stat-track"><div class="stat-fill fill-fullness" id="bar-fullness"></div></div>
+      </div>
+
+      <div class="stat-item" data-stat="energy">
+        <div class="stat-head">
+          <span class="stat-name">Энергия</span>
+          <span class="stat-val" id="val-energy">0%</span>
+        </div>
+        <div class="stat-track"><div class="stat-fill fill-energy" id="bar-energy"></div></div>
+      </div>
+    </section>
+
+    <!-- Индикатор дневного лимита близости -->
+    <div class="daily-status-bar hidden" id="daily-status-bar" role="status"></div>
+
+    <!-- Контент активной вкладки -->
+    <main class="tab-viewport" id="tab-content" aria-live="polite"></main>
+
+    <!-- Нижняя панель навигации для одной руки -->
+    <nav class="bottom-nav" aria-label="Разделы">
+      <button type="button" class="nav-btn active" data-tab="actions">
+        <span class="nav-icon">🍃</span>
+        <span class="nav-label">Действия</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="bag">
+        <span class="nav-icon">🥣</span>
+        <span class="nav-label">Еда / Сумка</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="locations">
+        <span class="nav-icon">🏮</span>
+        <span class="nav-label">Локации</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="games">
+        <span class="nav-icon">🎋</span>
+        <span class="nav-label">Мини-игры</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="shop">
+        <span class="nav-icon">💰</span>
+        <span class="nav-label">Магазин</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Модальное окно знакомства при первом запуске -->
+  <div class="modal-backdrop hidden" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="modal-card welcome-card">
+      <div class="ornament-top">✦ ◈ ✦</div>
+      <h1 id="welcome-title">Постоялый двор «Ваншу»</h1>
+      <p class="welcome-quote">«Ветер принёс знакомый шаг… Назови своё имя, смертный. Если позовёшь — я приду».</p>
+      <label class="field-label" for="welcome-name-input">Как Сяо будет к тебе обращаться?</label>
+      <input type="text" id="welcome-name-input" class="text-input" maxlength="20" value="Путешественник" placeholder="Путешественник">
+      <button type="button" class="primary-btn full-width" id="btn-welcome-start">Войти в тишину ночи</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно меню (Настройки, Дневник, Достижения, Сохранение) -->
+  <div class="modal-backdrop hidden" id="menu-modal" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="modal-card menu-card">
+      <div class="modal-header">
+        <h2 id="menu-title">Записи Якса</h2>
+        <button type="button" class="close-btn" id="btn-menu-close" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="subtabs" id="menu-subtabs">
+        <button type="button" class="subtab active" data-menutab="settings">Настройки</button>
+        <button type="button" class="subtab" data-menutab="diary">Дневник</button>
+        <button type="button" class="subtab" data-menutab="achievements">Достижения</button>
+      </div>
+
+      <div class="modal-body" id="menu-body"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно мини-игр -->
+  <div class="modal-backdrop hidden" id="minigame-modal" role="dialog" aria-modal="true" aria-labelledby="minigame-title">
+    <div class="modal-card minigame-card">
+      <div class="modal-header">
+        <h2 id="minigame-title">Мини-игра</h2>
+        <button type="button" class="close-btn" id="btn-minigame-close" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="minigame-body" id="minigame-body"></div>
+    </div>
+  </div>
+
+  <!-- Секретное письмо на 100% Привязанности -->
+  <div class="modal-backdrop hidden" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="modal-card scroll-card">
+      <div class="scroll-roller top"></div>
+      <div class="scroll-content">
+        <div class="ornament-top">◈ Неразрывная связь ◈</div>
+        <h2 id="letter-title">Письмо без подписи, оставленное на подоконнике</h2>
+        <div class="scroll-text" id="letter-body"></div>
+        <button type="button" class="primary-btn full-width" id="btn-letter-close">Сберечь в Дневнике</button>
+      </div>
+      <div class="scroll-roller bottom"></div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

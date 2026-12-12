@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#143336"/>
+      <stop offset="65%" stop-color="#0b1a1d"/>
+      <stop offset="100%" stop-color="#060d0f"/>
+    </radialGradient>
+    <radialGradient id="anemoGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#14B8A6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="strandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0D2B2E"/>
+      <stop offset="55%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <linearGradient id="irisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FDE047"/>
+    </linearGradient>
+    <radialGradient id="wispGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Тёмный нефритовый фон и тонкая золотая рамка -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <circle cx="256" cy="256" r="205" fill="url(#anemoGlow)"/>
+  <rect x="24" y="24" width="464" height="464" rx="94" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-opacity="0.48"/>
+
+  <!-- 4 мягких Анемо-огонька вокруг -->
+  <circle cx="128" cy="176" r="18" fill="url(#wispGlow)"/>
+  <circle cx="128" cy="176" r="5.5" fill="#CCFBF1"/>
+  <circle cx="384" cy="168" r="16" fill="url(#wispGlow)"/>
+  <circle cx="384" cy="168" r="5" fill="#CCFBF1"/>
+  <circle cx="136" cy="364" r="15" fill="url(#wispGlow)"/>
+  <circle cx="136" cy="364" r="4.5" fill="#99F6E4"/>
+  <circle cx="374" cy="374" r="17" fill="url(#wispGlow)"/>
+  <circle cx="374" cy="374" r="5.5" fill="#CCFBF1"/>
+
+  <!-- Плечи и высокий воротник с золотой отделкой -->
+  <path d="M180,398 Q186,336 222,326 L290,326 Q326,336 332,398 Q256,422 180,398 Z" fill="#102528" stroke="url(#goldGrad)" stroke-width="4"/>
+  <path d="M214,332 L222,308 L290,308 L298,332 Q256,356 214,332 Z" fill="#0B1D20" stroke="url(#goldGrad)" stroke-width="3.5"/>
+  <!-- Асимметричный белый шёлк на левом плече -->
+  <path d="M186,354 L220,334 L212,386 L180,392 Z" fill="#E2E8F0" opacity="0.92"/>
+  <!-- Нефритовый кулон -->
+  <circle cx="256" cy="360" r="12" fill="#2DD4BF" stroke="#F59E0B" stroke-width="3.5"/>
+  <circle cx="253" cy="356" r="3" fill="#CCFBF1"/>
+
+  <!-- Задний многослойный силуэт волос -->
+  <path d="M168,236 C160,164 202,116 256,116 C310,116 352,164 344,236 L372,276 L336,288 L346,320 L294,308 L256,322 L218,308 L166,320 L176,288 L140,276 Z" fill="#0D2B2E"/>
+
+  <!-- Лицо -->
+  <ellipse cx="256" cy="242" rx="64" ry="59" fill="#FDECE2"/>
+
+  <!-- Золотые глаза с красной подводкой в уголках -->
+  <!-- Левый глаз -->
+  <path d="M206,245 Q224,228 242,243 Q224,257 206,245 Z" fill="#FFFBEB"/>
+  <ellipse cx="225" cy="244" rx="11" ry="10.5" fill="url(#irisGrad)"/>
+  <ellipse cx="225" cy="244" rx="4.2" ry="7.8" fill="#1C1917"/>
+  <circle cx="221" cy="239" r="3.2" fill="#FFFFFF"/>
+  <path d="M199,240 L211,244" stroke="#EF4444" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M203,242 Q224,226 243,243" fill="none" stroke="#0F292B" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Правый глаз -->
+  <path d="M270,243 Q288,228 306,245 Q288,257 270,243 Z" fill="#FFFBEB"/>
+  <ellipse cx="287" cy="244" rx="11" ry="10.5" fill="url(#irisGrad)"/>
+  <ellipse cx="287" cy="244" rx="4.2" ry="7.8" fill="#1C1917"/>
+  <circle cx="283" cy="239" r="3.2" fill="#FFFFFF"/>
+  <path d="M313,240 L301,244" stroke="#EF4444" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M269,243 Q288,226 309,242" fill="none" stroke="#0F292B" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Сдержанные брови и рот -->
+  <path d="M210,224 L236,227" stroke="#0F2E30" stroke-width="4" stroke-linecap="round"/>
+  <path d="M302,224 L276,227" stroke="#0F2E30" stroke-width="4" stroke-linecap="round"/>
+  <path d="M247,276 L265,276" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Чёлка с острыми многослойными кончиками -->
+  <path d="M184,244 C186,162 222,138 256,138 C290,138 326,162 328,244 L310,264 L302,216 L288,248 L272,208 L256,238 L240,208 L224,248 L210,216 L202,264 Z" fill="#12383B"/>
+
+  <!-- Плавные изогнутые бирюзовые пряди -->
+  <path d="M206,174 C186,204 184,238 198,274 C204,246 210,214 220,184 Z" fill="url(#strandGrad)"/>
+  <path d="M306,174 C326,204 328,238 314,274 C308,246 302,214 292,184 Z" fill="url(#strandGrad)"/>
+  <path d="M242,162 C232,188 228,214 224,236 C236,216 244,192 250,166 Z" fill="url(#strandGrad)"/>
+
+  <!-- Один маленький фиолетовый ромб строго на лбу -->
+  <polygon points="256,184 265,198 256,212 247,198" fill="#9333EA" stroke="#E9D5FF" stroke-width="2"/>
+</svg>

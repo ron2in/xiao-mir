@@ -1,0 +1,20 @@
+{
+  "name": "Сяо • Постоялый двор «Ваншу»",
+  "short_name": "Сяо • Ваншу",
+  "description": "Атмосферный виртуальный компаньон по мотивам Genshin Impact: заботьтесь о Сяо, исследуйте Ли Юэ и играйте в мини-игры.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081214",
+  "theme_color": "#0b1a1d",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
